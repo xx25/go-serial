@@ -10,6 +10,7 @@ package serial
 
 import (
 	"os"
+	"sync/atomic"
 )
 
 //go:generate go run golang.org/x/sys/windows/mkwinsyscall -output zsyscall_windows.go syscall_windows.go
@@ -54,13 +55,13 @@ type ModemStatusBits struct {
 // Port is the interface for a serial Port.
 type Port struct {
 	name     string
-	opened   bool
-	baudRate int      // The serial port bitrate (aka Baudrate)
-	dataBits int      // Size of the character (must be 5, 6, 7 or 8)
-	parity   Parity   // Parity (see Parity type for more info)
-	stopBits StopBits // Stop bits (see StopBits type for more info)
-	hupcl    bool     // Lower DTR line on close (hang up)
-	ctsRts   bool     // Hardware (RTS/CTS) flow control
+	opened   atomic.Bool // read by Read/Write while another goroutine closes the port
+	baudRate int         // The serial port bitrate (aka Baudrate)
+	dataBits int         // Size of the character (must be 5, 6, 7 or 8)
+	parity   Parity      // Parity (see Parity type for more info)
+	stopBits StopBits    // Stop bits (see StopBits type for more info)
+	hupcl    bool        // Lower DTR line on close (hang up)
+	ctsRts   bool        // Hardware (RTS/CTS) flow control
 
 	internal *port // os specific (implementation like os.File)
 }
@@ -76,16 +77,15 @@ func (p *Port) checkValid() error {
 	if p == nil || p.internal == nil || !isHandleValid(p.internal.handle) {
 		return &PortError{code: PortClosed, wrapped: os.ErrInvalid}
 	}
-	if !p.opened {
+	if !p.opened.Load() {
 		return &PortError{code: PortClosed}
 	}
 	return nil
 }
 
 func newWithDefaults(n string, p *port) *Port {
-	return &Port{
+	port := &Port{
 		name:     n,
-		opened:   true,
 		baudRate: 9600,
 		dataBits: 8,
 		parity:   NoParity,
@@ -94,4 +94,6 @@ func newWithDefaults(n string, p *port) *Port {
 		ctsRts:   false,
 		internal: p,
 	}
+	port.opened.Store(true)
+	return port
 }

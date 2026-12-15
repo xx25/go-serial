@@ -101,7 +101,7 @@ func (p *Port) Close() error {
 		return err
 	}
 
-	p.opened = false
+	p.opened.Store(false)
 
 	// Send close signal to all pending reads (if any) and close signaling pipe
 	_, err := unix.Write(p.internal.closePipeW, zeroByte)

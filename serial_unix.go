@@ -86,7 +86,8 @@ func Open(name string, opts ...Option) (*Port, error) {
 
 	fds := []int{0, 0}
 	if err := syscall.Pipe(fds); err != nil {
-		_ = p.Close()
+		// Not p.Close(): the pipe ends are still unset, and Close would
+		// write to and close descriptor 0 in their place.
 		return nil, p.closeAndReturnError(OsError, err)
 	}
 	p.internal.closePipeR = fds[0]

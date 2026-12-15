@@ -1,4 +1,4 @@
-module github.com/mfkenney/go-serial/v2
+module github.com/xx25/go-serial/v2
 
 go 1.19
 
@@ -6,7 +6,7 @@ require (
 	github.com/creack/goselect v0.1.2
 	github.com/stretchr/testify v1.8.4
 	go.uber.org/multierr v1.11.0
-	golang.org/x/sys v0.16.0
+	golang.org/x/sys v0.19.0
 )
 
 require (

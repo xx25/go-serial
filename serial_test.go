@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/mfkenney/go-serial/v2"
+	"github.com/xx25/go-serial/v2"
 )
 
 func TestPortNilReceiver_Error(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 	"log"
 	"time"
 
-	"github.com/mfkenney/go-serial/v2"
+	"github.com/xx25/go-serial/v2"
 )
 
 func ExamplePort_GetModemStatusBits() {

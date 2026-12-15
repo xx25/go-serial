@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/mfkenney/go-serial/v2"
+	"github.com/xx25/go-serial/v2"
 )
 
 func ExampleGetPortsList() {

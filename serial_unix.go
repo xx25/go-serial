@@ -21,7 +21,7 @@ import (
 	"go.uber.org/multierr"
 	"golang.org/x/sys/unix"
 
-	"github.com/mfkenney/go-serial/v2/unixutils"
+	"github.com/xx25/go-serial/v2/unixutils"
 )
 
 const FIONREAD = 0x541B
